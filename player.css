@@ -1,0 +1,29 @@
+#bmy-notice,.bmy-recovery{position:fixed;z-index:2147483002;left:50%;bottom:16px;transform:translateX(-50%);background:#24242e;color:#fff;border:1px solid #777;padding:12px 18px;border-radius:12px;font:14px system-ui;max-width:90vw;box-sizing:border-box}.bmy-recovery{bottom:80px;display:flex;align-items:center;gap:12px}.bmy-recovery button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #aaa;background:#333;color:white}
+.bmy-filtered{display:none!important}
+
+/* Keep the homepage Shorts shelf to one horizontally scrollable row. */
+.bmy-compact-home-shorts grid-shelf-view-model > div:has(> .ytGridShelfViewModelGridShelfRow ytm-shorts-lockup-view-model) {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.bmy-compact-home-shorts .ytGridShelfViewModelGridShelfRow:has(ytm-shorts-lockup-view-model) {
+  display: contents;
+}
+.bmy-compact-home-shorts .ytGridShelfViewModelGridShelfItem:has(> ytm-shorts-lockup-view-model) {
+  flex: 0 0 clamp(112px, 32vw, 144px);
+  min-width: 0;
+}
+
+/* The native like control moves with the action row during YouTube navigation. */
+like-button-view-model:has(> .bmy-rating-bar) { position: relative !important; }
+.bmy-rating-bar {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #28bb65 var(--bmy-like-share), #f15252 var(--bmy-like-share));
+}
