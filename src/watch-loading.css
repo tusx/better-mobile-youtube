@@ -1,0 +1,36 @@
+#bmy-video-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  border-radius: 2em;
+  padding: .55em .9em;
+  color: white;
+  background: #181818e8;
+  font: 14px system-ui, sans-serif;
+  white-space: nowrap;
+  animation: bmy-loading-appear .12s .35s backwards;
+}
+body > #bmy-video-loading {
+  position: fixed;
+  top: min(28vw, 35vh);
+}
+#bmy-video-loading::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid #ffffff55;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: bmy-loading-spin .85s linear infinite;
+}
+@keyframes bmy-loading-spin { to { transform: rotate(1turn); } }
+@keyframes bmy-loading-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #bmy-video-loading::before { animation: none; }
+}

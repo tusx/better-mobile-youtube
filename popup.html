@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Better Mobile YouTube</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<main>
+<h1>Better Mobile YouTube</h1>
+<label>
+<input type="checkbox" id="enabled"> Enable enhancements</label>
+<p>On applies saved enhancements. Off leaves playback and layout to YouTube.</p>
+<fieldset>
+<legend>Playback preferences</legend>
+<label><input type="checkbox" id="voteIcons"> Show like/dislike ratio bar</label>
+<p>Green shows likes and red shows dislikes. Missing counts are estimated by <a href="https://returnyoutubedislike.com/" target="_blank" rel="noopener noreferrer">Return YouTube Dislike</a>, which receives the video ID when needed.</p>
+<label><input type="checkbox" id="autoplayVideos"> Autoplay videos</label>
+<p>Start the video when you open a YouTube watch page.</p>
+<label>
+<input type="checkbox" id="rememberSpeed"> Remember playback speed</label>
+<p>On remembers the speed you select in YouTube and reapplies it on new videos. Off leaves speed to YouTube.</p>
+<label>Saved speed <select id="speed">
+<option>.25</option>
+<option>.5</option>
+<option>.75</option>
+<option>1</option>
+<option>1.25</option>
+<option>1.5</option>
+<option>1.75</option>
+<option>2</option>
+<option>2.5</option>
+<option>3</option>
+<option>4</option>
+</select>
+</label>
+<label>
+<input type="checkbox" id="rememberCaptions"> Remember captions on/off</label>
+<p>On reapplies your caption choice where available. Off leaves captions to YouTube.</p>
+<label>Captions <select id="captions">
+<option value="native">Follow YouTube until I choose</option>
+<option value="on">On when available</option>
+<option value="off">Off</option>
+</select>
+</label>
+</fieldset>
+<fieldset>
+<legend>Quality and recovery</legend>
+<label>Maximum resolution <select id="quality">
+</select>
+</label>
+<p>Auto follows YouTube. A resolution chooses the highest available at or below your target. Manual YouTube quality choices are remembered where the menu is recognized. YouTube may ignore requests; this is not a guaranteed data limit.</p>
+<label>
+<input type="checkbox" id="networkRecovery"> Resume after network disconnect</label>
+<p>On resumes playback interrupted by a reported network outage. Off leaves recovery to YouTube. Manual pause stays paused.</p>
+</fieldset>
+<fieldset>
+<legend>Player and navigation</legend>
+<label>
+<input type="checkbox" id="singlePlayback"> One playing YouTube video across tabs</label>
+<p>On pauses the previous YouTube video when another starts. Off leaves tabs independent. YouTube Music is excluded. Background playback still depends on Firefox and Android.</p>
+<label>
+<input type="checkbox" id="feedNewTab"> Open feed videos in a new tab</label>
+<p>On opens YouTube feed/search video links in a new tab, leaving the original feed tab in place. Return to that tab when finished. Off uses native same-tab navigation. Browser tab eviction or site refresh can still change the feed. YouTube Music keeps its normal behavior.</p>
+<label>
+<input type="checkbox" id="recommendationNewTab"> Open watch-page recommendations in a new tab</label>
+<label>
+<input type="checkbox" id="restoreScroll"> Restore scroll on Back</label>
+<p>On restores the saved scroll position when returning. Off leaves scrolling to YouTube. This does not freeze recommendations.</p>
+</fieldset>
+<fieldset>
+<legend>Feed filters and Shorts</legend>
+<label><input type="checkbox" id="hideCommunityPosts"> Hide community posts</label>
+<label><input type="checkbox" id="compactShorts"> Compact Shorts</label>
+<p>Show homepage Shorts in one horizontally scrollable row.</p>
+<label>
+<input type="checkbox" id="hideMembers"> Hide members-only videos</label>
+<p>On hides video cards with an explicit members-only badge. Off leaves them visible. Unrecognized/localized badges may remain.</p>
+<label>
+<input type="checkbox" id="shortsAutoScroll"> Advance Shorts automatically</label>
+<p>On advances at the end using a recognized native next control. Off leaves native looping/navigation. Unrecognized controls are untouched.</p>
+<label>
+<input type="checkbox" id="shortsSpeedEnabled"> Separate Shorts speed</label>
+<p>On uses the Shorts speed below without changing normal-video speed. Off leaves Shorts at native speed.</p>
+<label>Shorts speed <select id="shortsSpeed">
+<option>0.25</option>
+<option>0.5</option>
+<option>0.75</option>
+<option>1</option>
+<option>1.25</option>
+<option>1.5</option>
+<option>1.75</option>
+<option>2</option>
+</select>
+</label>
+</fieldset>
+<p id="status" role="status">
+</p>
+</main>
+<script src="src/core.js">
+</script>
+<script src="popup.js">
+</script>
+</body>
+</html>

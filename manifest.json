@@ -1,24 +1,69 @@
 {
-    "name": "better-mobile-youtube",
-    "version": "0.0.6",
-    "manifest_version": 2,
-    "description": "Better mobile Youtube aims to provide better feature for mobile youtube on firefox ",
-    "icons": {
-        "16": "icon.png",
-        "128": "icon.png"
+  "manifest_version": 2,
+  "name": "Better Mobile YouTube",
+  "version": "0.1.4",
+  "description": "Personal playback preferences and a mobile-friendly player for YouTube and YouTube Music.",
+  "icons": {
+    "16": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [
+    "storage",
+    "https://returnyoutubedislikeapi.com/*"
+  ],
+  "browser_action": {
+    "default_title": "Better Mobile YouTube",
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://youtube.com/*",
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "src/watch-loading.js"
+      ],
+      "css": [
+        "src/watch-loading.css"
+      ],
+      "run_at": "document_start"
     },
-    "permissions": [
-        "storage"
+    {
+      "matches": [
+        "https://youtube.com/*",
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "src/core.js",
+        "src/vote-icons.js",
+        "app.js"
+      ],
+      "css": [
+        "player.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
     ],
-    "content_scripts": [
-        {
-            "matches": [
-                "*://m.youtube.com/*"
-            ],
-            "js": [
-                "app.js"
-            ],
-            "run_at": "document_idle"
-        }
-    ]
+    "persistent": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "better-mobile-youtube@addons.invalid"
+    },
+    "gecko_android": {}
+  }
 }

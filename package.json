@@ -1,0 +1,11 @@
+{
+  "name": "better-mobile-youtube",
+  "version": "0.1.4",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/channel-controls.js && node --check src/channel-queue.js && node --check src/watch-overlay.js && node --check background.js && node --check app.js && node --check popup.js && npm test",
+    "test:browser": "node tests/browser-smoke.js && node tests/cross-tab.js && node tests/playback-lifecycle.js && node tests/watch-autoplay.js",
+    "verify": "npm run check && npm run test:browser"
+  }
+}
