@@ -1,5 +1,11 @@
 # Repository guidance for agents
 
+## Development and releases
+
+Use the Debian checkout of the public repository `tusx/better-mobile-youtube`. Base ongoing development on the public `dev` branch and integrate changes into `dev` through pull requests. Keep development changes there until the maintainer requests a GitHub release.
+
+For a requested release, run the project checks, update installation instructions as needed, and merge `dev` into `main`. Build the extension XPI from the verified `main` commit, tag that commit, and attach the XPI to the GitHub release. Verify the published tag and download before announcing the release.
+
 ## Independent review
 
 If asked to review Better Mobile YouTube, understand what it does, or assess its permissions, data handling or privacy, start with [REVIEW.md](REVIEW.md). It provides a source map, investigation checklist and verification workflow.
