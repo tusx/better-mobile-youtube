@@ -1,6 +1,17 @@
-# Better Mobile YouTube (local development)
+# Better Mobile YouTube
 
-Firefox extension for desktop and Android YouTube, mobile YouTube and YouTube Music. This local 0.1.0 refactor is **not published or signed**. It retains the repository's GPL license and icon.
+Better Mobile YouTube adds playback preferences, feed filters, and Shorts controls to Firefox. The GitHub build uses a separate extension ID from the older Mozilla Add-ons listing. Disable the older extension before testing this build to avoid running both on the same page.
+
+## Install in Firefox Nightly for Android
+
+1. On your phone, open the [0.1.4 release](https://github.com/tusx/better-mobile-youtube/releases/tag/v0.1.4) and download **better-mobile-youtube-0.1.4-nightly.xpi** from **Assets**. Save it to Downloads.
+2. This GitHub build is unsigned. In a Nightly profile used for testing, open `about:config`, search for `xpinstall.signatures.required`, and set it to **false**. This relaxes signature checks for every extension in that profile. If your build enforces signatures, use a Mozilla-signed package instead.
+3. In Nightly, open **Settings → About Firefox Nightly**. Tap the Firefox logo repeatedly until the debug menu is enabled. Return to **Settings**, find **Install extension from file**, and select the downloaded XPI.
+4. Review the permissions and tap **Add**. Open **Extensions** and check that **Better Mobile YouTube** is enabled. Open a YouTube video and use the extension menu to adjust settings.
+
+To remove the test build, open **Extensions → Better Mobile YouTube → Remove**. Restore the signature preference to **true** when finished testing unsigned extensions.
+
+[Mozilla’s guide to add-on signing](https://support.mozilla.org/en-US/kb/add-on-signing-in-firefox)
 
 ## Development and independent review
 
@@ -31,7 +42,7 @@ Core playback/layout switches are on by default; the additional feed filters, se
 
 ## Scope and important limitations
 
-Only `https://youtube.com`, `www.youtube.com`, `m.youtube.com` and `music.youtube.com` match. Permission is `storage`, not all websites. No downloading, stream extraction, ad bypass, external telemetry, hidden/background playback trick or credentials are added.
+Only `https://youtube.com`, `www.youtube.com`, `m.youtube.com` and `music.youtube.com` match. The extension uses local storage and requests access to the Return YouTube Dislike API for vote estimates.
 
 YouTube player/DOM APIs are undocumented and can change. Quality requests can be ignored, so a cap is **not a data-usage guarantee**. Some mobile/localized player menus may not be recognized; quick controls still save preferences, but the underlying caption/quality adapter must exist to apply them. YouTube Music often has no meaningful video-quality or caption controls. The extension does not manufacture them.
 
@@ -41,7 +52,7 @@ Firefox Android does not reliably expose Wi-Fi versus mobile transport. The user
 
 ## Development
 
-Load `manifest.json` through Firefox desktop `about:debugging` → This Firefox → Load Temporary Add-on. Temporary installs expire on browser restart. Android installation/signing and actual device permission/UI behavior remain separate acceptance tests; no publication is performed by this project.
+Load `manifest.json` through Firefox desktop `about:debugging` → This Firefox → Load Temporary Add-on. Temporary installs expire on browser restart. Android installation/signing and actual device permission/UI behavior remain separate acceptance tests; the Nightly installation steps above use the packaged GitHub build.
 
 ```
 npm run check
